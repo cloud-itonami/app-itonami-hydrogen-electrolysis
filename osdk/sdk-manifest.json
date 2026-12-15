@@ -1,0 +1,86 @@
+{
+  "ontologyRid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-hydrogen-electrolysis-v1",
+  "ontologyApiName": "cloudItonamiAppItonamiHydrogenElectrolysis",
+  "ontologySha256": "e677df2e2015fd32926ee935b02c13aa6daf7d2454a8fd4529354b64e456c603",
+  "ontologyMetadataSha256": "f4147c5aeb85f9bd79f70a4a97b8dacadf7117042a679697f33e5bf1ead1633d",
+  "sdkTreeSha256": "ed9d00a91c15467fe4bdf7de45a972d6b0b6a5d89bb767a46c63e8e4e4bdfb62",
+  "fileCount": 19,
+  "files": [
+    {
+      "path": "sdk/OntologyMetadata.ts",
+      "sha256": "050fc502337a992a21eef985665b5b7aad29bbe4e25348ffc3a0fe3aa55f02a4"
+    },
+    {
+      "path": "sdk/index.ts",
+      "sha256": "902177becde4a9583a085853988224a6a9e2b22e0cd4709452c9696d819fdbfc"
+    },
+    {
+      "path": "sdk/ontology/actions.ts",
+      "sha256": "f4fae473efcbfe4d5818b7acb1bbeabc396ea7876fbe1ba7d607a6373c9f417f"
+    },
+    {
+      "path": "sdk/ontology/actions/emitKotobaDatoms.ts",
+      "sha256": "b9c01d140357c4e7702295f6db65a90e3c25e71adb7f76160068dece1257b067"
+    },
+    {
+      "path": "sdk/ontology/actions/generateEfficiencyReport.ts",
+      "sha256": "a0918261f327f2b79f69f744f1417a3bf9ee2bd96b4ec0152fc5a82de41d35be"
+    },
+    {
+      "path": "sdk/ontology/actions/initiateElectrolysisRun.ts",
+      "sha256": "d8ddc8393f5a52edaa44146c1f4f2911fed1810f6f081d8420564e5c819ac73f"
+    },
+    {
+      "path": "sdk/ontology/actions/rankElectrolysisCandidates.ts",
+      "sha256": "b3bba26f10d44a214f87d238fd8ceb2734ffd7b2edba470cbf1abb4f880ba8ea"
+    },
+    {
+      "path": "sdk/ontology/actions/sealReactorClosure.ts",
+      "sha256": "07086e6c564440f63c797b9dda417e1960c21c2086ca686946985d9175d72dc8"
+    },
+    {
+      "path": "sdk/ontology/agents.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    },
+    {
+      "path": "sdk/ontology/interfaces.ts",
+      "sha256": "880015bae18831f601d8d4b2bac91a534e2cc2b1b79c6e75658dbf90cf86e3b5"
+    },
+    {
+      "path": "sdk/ontology/interfaces/DomainGovernedArtifact.ts",
+      "sha256": "848dc6f73ff7282c792c102592b6f9ac076681bb1b0659ef9eab1d2dcf88b92f"
+    },
+    {
+      "path": "sdk/ontology/objects.ts",
+      "sha256": "9cbcb4214d59c7d1b54446a0f0b71340ec25857319940e4cdb4d03b7bcc5816a"
+    },
+    {
+      "path": "sdk/ontology/objects/EfficiencyAnalysisReport.ts",
+      "sha256": "3a92313d14a3efeded8d4a3472092db8fe204958311d5de76f5564ae0199633c"
+    },
+    {
+      "path": "sdk/ontology/objects/ElectrolysisRunRecord.ts",
+      "sha256": "84afdd860292f3f2b44888bf4b561e2852a8704d2f67bb36911a1d7a10024086"
+    },
+    {
+      "path": "sdk/ontology/objects/KotobaDatomRecord.ts",
+      "sha256": "767fa050486304683d05ab79e9aaa62679061e498cb07808612ab7d5d7c42f69"
+    },
+    {
+      "path": "sdk/ontology/objects/ReactorClosureRecord.ts",
+      "sha256": "20e4d0e5c07d572b3a4eca0e6a3b902d459f0182bb7d9d0c7fc2c31cf4231bc7"
+    },
+    {
+      "path": "sdk/ontology/objects/ReactorDesignCandidate.ts",
+      "sha256": "eca0a0032639575b9d2f110b3b8b2115adf75e401d4598a5c559bec6c5d73a12"
+    },
+    {
+      "path": "sdk/ontology/objects/ReactorFabricationRecord.ts",
+      "sha256": "1b16425c4f627d83118d97ad5851aa0f58fd4ef9d933ce227c75bdca136ff307"
+    },
+    {
+      "path": "sdk/ontology/queries.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    }
+  ]
+}
