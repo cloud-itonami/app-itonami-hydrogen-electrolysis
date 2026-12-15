@@ -1,0 +1,116 @@
+; Pure Kotoba S-form Companion Ontology for cloud-itonami/app-itonami-hydrogen-electrolysis
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology cloud.itonami.hydrogenelectrolysisdesigncomparison.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:as-of "2026-12-15")
+  (:authority "cloud-itonami/app-itonami-hydrogen-electrolysis")
+  (:iri-base "https://itonami.cloud/ns/hydrogen-electrolysis-design-comparison#")
+
+  (class :hydrogen-electrolysis-design-comparison/ReactorDesignCandidate
+    (:extends [:kotoba/Resource])
+    (:implements [:hydrogen-electrolysis-design-comparison/DomainGovernedArtifact])
+    (:primary-key :hydrogen-electrolysis-design-comparison/entityId)
+    (:required [:hydrogen-electrolysis-design-comparison/entityId :hydrogen-electrolysis-design-comparison/candidateId :hydrogen-electrolysis-design-comparison/electrolyteType :hydrogen-electrolysis-design-comparison/operatingTemperatureCelsius :hydrogen-electrolysis-design-comparison/stackCount :hydrogen-electrolysis-design-comparison/isLowTemperature :hydrogen-electrolysis-design-comparison/lastEvaluatedAt])
+    (:invariant "A candidate must have operatingTemperatureCelsius below 100 and isLowTemperature must be true.")
+    (:meaning "Design entity representing a ranked low-temperature water electrolysis candidate under comparison."))
+
+  (class :hydrogen-electrolysis-design-comparison/ReactorFabricationRecord
+    (:extends [:kotoba/Resource])
+    (:implements [:hydrogen-electrolysis-design-comparison/DomainGovernedArtifact])
+    (:primary-key :hydrogen-electrolysis-design-comparison/entityId)
+    (:required [:hydrogen-electrolysis-design-comparison/entityId :hydrogen-electrolysis-design-comparison/fabricationId :hydrogen-electrolysis-design-comparison/materialSpec :hydrogen-electrolysis-design-comparison/weldSeamCount :hydrogen-electrolysis-design-comparison/fabricationCompletedAt :hydrogen-electrolysis-design-comparison/isQualityPass])
+    (:invariant "weldSeamCount must be greater than zero and fabricationCompletedAt must be set before closure.")
+    (:meaning "Fabrication artifact documenting material provenance and weld integrity for a reactor design."))
+
+  (class :hydrogen-electrolysis-design-comparison/ReactorClosureRecord
+    (:extends [:kotoba/Resource])
+    (:implements [:hydrogen-electrolysis-design-comparison/DomainGovernedArtifact])
+    (:primary-key :hydrogen-electrolysis-design-comparison/entityId)
+    (:required [:hydrogen-electrolysis-design-comparison/entityId :hydrogen-electrolysis-design-comparison/closureId :hydrogen-electrolysis-design-comparison/sealPressurePa :hydrogen-electrolysis-design-comparison/leakTestResult :hydrogen-electrolysis-design-comparison/closedAt :hydrogen-electrolysis-design-comparison/isSealed])
+    (:invariant "isSealed must be true and leakTestResult must not be 'failed' before any electrolysis run.")
+    (:meaning "Closure artifact verifying the sealed state and leak integrity of a fabricated reactor."))
+
+  (class :hydrogen-electrolysis-design-comparison/ElectrolysisRunRecord
+    (:extends [:kotoba/Resource])
+    (:implements [:hydrogen-electrolysis-design-comparison/DomainGovernedArtifact])
+    (:primary-key :hydrogen-electrolysis-design-comparison/entityId)
+    (:required [:hydrogen-electrolysis-design-comparison/entityId :hydrogen-electrolysis-design-comparison/runId :hydrogen-electrolysis-design-comparison/hydrogenOutputLitersPerHour :hydrogen-electrolysis-design-comparison/powerConsumptionKw :hydrogen-electrolysis-design-comparison/runStartedAt :hydrogen-electrolysis-design-comparison/isSimulationComplete])
+    (:invariant "hydrogenOutputLitersPerHour must be non-negative and isSimulationComplete must be true for analysis inclusion.")
+    (:meaning "Simulation run artifact capturing deterministic hydrogen generation metrics."))
+
+  (class :hydrogen-electrolysis-design-comparison/EfficiencyAnalysisReport
+    (:extends [:kotoba/Resource])
+    (:implements [:hydrogen-electrolysis-design-comparison/DomainGovernedArtifact])
+    (:primary-key :hydrogen-electrolysis-design-comparison/entityId)
+    (:required [:hydrogen-electrolysis-design-comparison/entityId :hydrogen-electrolysis-design-comparison/reportId :hydrogen-electrolysis-design-comparison/overallEfficiencyPercent :hydrogen-electrolysis-design-comparison/candidateRanking :hydrogen-electrolysis-design-comparison/generatedAt :hydrogen-electrolysis-design-comparison/isCanonicalOutput])
+    (:invariant "overallEfficiencyPercent must be between 0 and 100 and candidateRanking must be non-empty.")
+    (:meaning "Aggregation artifact ranking candidates by system efficiency for canonical comparison output."))
+
+  (class :hydrogen-electrolysis-design-comparison/KotobaDatomRecord
+    (:extends [:kotoba/Resource])
+    (:implements [:hydrogen-electrolysis-design-comparison/DomainGovernedArtifact])
+    (:primary-key :hydrogen-electrolysis-design-comparison/entityId)
+    (:required [:hydrogen-electrolysis-design-comparison/entityId :hydrogen-electrolysis-design-comparison/datomId :hydrogen-electrolysis-design-comparison/subjectEid :hydrogen-electrolysis-design-comparison/predicateKeyword :hydrogen-electrolysis-design-comparison/emittedAt :hydrogen-electrolysis-design-comparison/isValid])
+    (:invariant "isValid must be true and emittedAt must be after the associated analysisReport generatedAt.")
+    (:meaning "Datom-style knowledge record emitted for deploy dry-run and ontology ingestion."))
+
+  (relation :hydrogen-electrolysis-design-comparison/candidateHasFabrication
+    (:from :hydrogen-electrolysis-design-comparison/ReactorDesignCandidate)
+    (:to :hydrogen-electrolysis-design-comparison/ReactorFabricationRecord)
+    (:foreign-key :hydrogen-electrolysis-design-comparison/entityId))
+
+  (relation :hydrogen-electrolysis-design-comparison/fabricationHasClosure
+    (:from :hydrogen-electrolysis-design-comparison/ReactorFabricationRecord)
+    (:to :hydrogen-electrolysis-design-comparison/ReactorClosureRecord)
+    (:foreign-key :hydrogen-electrolysis-design-comparison/entityId))
+
+  (relation :hydrogen-electrolysis-design-comparison/closureHasElectrolysisRun
+    (:from :hydrogen-electrolysis-design-comparison/ReactorClosureRecord)
+    (:to :hydrogen-electrolysis-design-comparison/ElectrolysisRunRecord)
+    (:foreign-key :hydrogen-electrolysis-design-comparison/entityId))
+
+  (relation :hydrogen-electrolysis-design-comparison/runContributesToAnalysis
+    (:from :hydrogen-electrolysis-design-comparison/ElectrolysisRunRecord)
+    (:to :hydrogen-electrolysis-design-comparison/EfficiencyAnalysisReport)
+    (:foreign-key :hydrogen-electrolysis-design-comparison/entityId))
+
+  (relation :hydrogen-electrolysis-design-comparison/analysisEmitsDatoms
+    (:from :hydrogen-electrolysis-design-comparison/EfficiencyAnalysisReport)
+    (:to :hydrogen-electrolysis-design-comparison/KotobaDatomRecord)
+    (:foreign-key :hydrogen-electrolysis-design-comparison/entityId))
+
+  (action :hydrogen-electrolysis-design-comparison/rank-electrolysis-candidates
+    (:target :hydrogen-electrolysis-design-comparison/ReactorDesignCandidate)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Re-ranks low-temperature water electrolysis candidates based on latest simulation results and updates the lastEvaluatedAt timestamp."))
+
+  (action :hydrogen-electrolysis-design-comparison/seal-reactor-closure
+    (:target :hydrogen-electrolysis-design-comparison/ReactorClosureRecord)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Marks a fabricated reactor as sealed after leak integrity testing and records the seal pressure."))
+
+  (action :hydrogen-electrolysis-design-comparison/initiate-electrolysis-run
+    (:target :hydrogen-electrolysis-design-comparison/ElectrolysisRunRecord)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Creates a new deterministic simulation run record for a sealed reactor closure and begins tracking hydrogen output."))
+
+  (action :hydrogen-electrolysis-design-comparison/generate-efficiency-report
+    (:target :hydrogen-electrolysis-design-comparison/EfficiencyAnalysisReport)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Aggregates all completed electrolysis runs into a canonical comparison report with ranked candidate output."))
+
+  (action :hydrogen-electrolysis-design-comparison/emit-kotoba-datoms
+    (:target :hydrogen-electrolysis-design-comparison/KotobaDatomRecord)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Emits datom-style records from the analysis report for knowledge graph ingestion and deploy dry-run validation."))
+
+)
