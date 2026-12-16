@@ -2,7 +2,6 @@ import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
 import type { ReactorFabricationRecord } from './ReactorFabricationRecord.js';
-import type { ElectrolysisRunRecord } from './ElectrolysisRunRecord.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -18,37 +17,44 @@ import type {
 
 export namespace ReactorClosureRecord {
   export type PropertyKeys =
-    | 'closedAt'
-    | 'closureId'
+    | 'canonicalTargetId'
+    | 'closureSealId'
+    | 'closureTimestamp'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
     | 'isSealed'
-    | 'leakTestResult'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
     | 'sealPressurePa'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
     readonly fabricationRecord: $SingleLinkAccessor<ReactorFabricationRecord>;
-    readonly runRecords: ElectrolysisRunRecord.ObjectSet;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'ClosedAt'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly closedAt: $PropType['timestamp'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ClosureId'
+     *   display name: 'ClosureSealId'
      */
-    readonly closureId: $PropType['string'] | undefined;
+    readonly closureSealId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ClosureTimestamp'
+     */
+    readonly closureTimestamp: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
@@ -88,9 +94,15 @@ export namespace ReactorClosureRecord {
     /**
      *   property status: active
      *
-     *   display name: 'LeakTestResult'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly leakTestResult: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -139,7 +151,7 @@ export interface ReactorClosureRecord extends $ObjectTypeDefinition {
     strictProps: ReactorClosureRecord.StrictProps;
     requiredProps: 'entityId';
     apiName: 'ReactorClosureRecord';
-    description: 'Artifact produced by the reactor_closure method documenting the sealed state of a fabricated reactor vessel.';
+    description: 'A sealed closure record for a fabricated reactor, enforcing containment integrity.';
     displayName: 'Reactor Closure Record';
     icon: {
       type: 'blueprint';
@@ -148,14 +160,13 @@ export interface ReactorClosureRecord extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
       fabricationRecord: $ObjectMetadata.Link<ReactorFabricationRecord, false>;
-      runRecords: $ObjectMetadata.Link<ElectrolysisRunRecord, true>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
@@ -164,15 +175,21 @@ export interface ReactorClosureRecord extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'ClosedAt'
+       *   display name: 'CanonicalTargetId'
        */
-      closedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ClosureId'
+       *   display name: 'ClosureSealId'
        */
-      closureId: $PropertyDef<'string', 'nullable', 'single'>;
+      closureSealId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ClosureTimestamp'
+       */
+      closureTimestamp: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -212,9 +229,15 @@ export interface ReactorClosureRecord extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'LeakTestResult'
+       *   display name: 'OntologyVerificationState'
        */
-      leakTestResult: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

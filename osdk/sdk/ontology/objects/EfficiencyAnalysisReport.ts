@@ -18,16 +18,18 @@ import type {
 
 export namespace EfficiencyAnalysisReport {
   export type PropertyKeys =
-    | 'candidateRanking'
+    | 'candidatesEvaluated'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'generatedAt'
     | 'governanceStatus'
-    | 'isCanonicalOutput'
+    | 'ontologyVerificationState'
     | 'overallEfficiencyPercent'
-    | 'reportId'
+    | 'reportText'
+    | 'repositoryAnchorId'
     | 'updatedAt'
     | 'validationDigest';
 
@@ -40,9 +42,15 @@ export namespace EfficiencyAnalysisReport {
     /**
      *   property status: active
      *
-     *   display name: 'CandidateRanking'
+     *   display name: 'CandidatesEvaluated'
      */
-    readonly candidateRanking: $PropType['string'] | undefined;
+    readonly candidatesEvaluated: $PropType['integer'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -82,9 +90,9 @@ export namespace EfficiencyAnalysisReport {
     /**
      *   property status: active
      *
-     *   display name: 'IsCanonicalOutput'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly isCanonicalOutput: $PropType['boolean'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -94,9 +102,15 @@ export namespace EfficiencyAnalysisReport {
     /**
      *   property status: active
      *
-     *   display name: 'ReportId'
+     *   display name: 'ReportText'
      */
-    readonly reportId: $PropType['string'] | undefined;
+    readonly reportText: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -139,7 +153,7 @@ export interface EfficiencyAnalysisReport extends $ObjectTypeDefinition {
     strictProps: EfficiencyAnalysisReport.StrictProps;
     requiredProps: 'entityId';
     apiName: 'EfficiencyAnalysisReport';
-    description: 'Artifact produced by the analyze method ranking and comparing electrolysis efficiency across design candidates.';
+    description: 'A generated report comparing hydrogen production efficiency across reactor candidates.';
     displayName: 'Efficiency Analysis Report';
     icon: {
       type: 'blueprint';
@@ -148,10 +162,10 @@ export interface EfficiencyAnalysisReport extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
       datomRecords: $ObjectMetadata.Link<KotobaDatomRecord, true>;
@@ -164,9 +178,15 @@ export interface EfficiencyAnalysisReport extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'CandidateRanking'
+       *   display name: 'CandidatesEvaluated'
        */
-      candidateRanking: $PropertyDef<'string', 'nullable', 'single'>;
+      candidatesEvaluated: $PropertyDef<'integer', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -206,9 +226,9 @@ export interface EfficiencyAnalysisReport extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsCanonicalOutput'
+       *   display name: 'OntologyVerificationState'
        */
-      isCanonicalOutput: $PropertyDef<'boolean', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -218,9 +238,15 @@ export interface EfficiencyAnalysisReport extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'ReportId'
+       *   display name: 'ReportText'
        */
-      reportId: $PropertyDef<'string', 'nullable', 'single'>;
+      reportText: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

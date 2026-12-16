@@ -11,10 +11,16 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace generateEfficiencyReport {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    candidateRanking: {
-      displayName: 'CandidateRanking';
+    candidatesEvaluated: {
+      displayName: 'CandidatesEvaluated';
       multiplicity: false;
       nullable: false;
+      type: 'integer';
+    };
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
       type: 'string';
     };
     createdAt: {
@@ -53,11 +59,11 @@ export namespace generateEfficiencyReport {
       nullable: false;
       type: 'string';
     };
-    isCanonicalOutput: {
-      displayName: 'IsCanonicalOutput';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
       nullable: true;
-      type: 'boolean';
+      type: 'string';
     };
     overallEfficiencyPercent: {
       displayName: 'OverallEfficiencyPercent';
@@ -65,10 +71,16 @@ export namespace generateEfficiencyReport {
       nullable: false;
       type: 'double';
     };
-    reportId: {
-      displayName: 'ReportId';
+    reportText: {
+      displayName: 'ReportText';
       multiplicity: false;
       nullable: false;
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
       type: 'string';
     };
     updatedAt: {
@@ -86,10 +98,12 @@ export namespace generateEfficiencyReport {
   };
 
   /**
-   * Aggregates all completed electrolysis runs into a canonical comparison report with ranked candidate output.
+   * Generates a comparison report text and overall efficiency metrics across all evaluated reactor design candidates.
    */
   export interface Params {
-    readonly candidateRanking: ActionParam.PrimitiveType<'string'>;
+    readonly candidatesEvaluated: ActionParam.PrimitiveType<'integer'>;
+
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
@@ -103,11 +117,13 @@ export namespace generateEfficiencyReport {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly isCanonicalOutput?: ActionParam.PrimitiveType<'boolean'> | null;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly overallEfficiencyPercent: ActionParam.PrimitiveType<'double'>;
 
-    readonly reportId: ActionParam.PrimitiveType<'string'>;
+    readonly reportText: ActionParam.PrimitiveType<'string'>;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -117,7 +133,7 @@ export namespace generateEfficiencyReport {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Aggregates all completed electrolysis runs into a canonical comparison report with ranked candidate output.
+     * Generates a comparison report text and overall efficiency metrics across all evaluated reactor design candidates.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: generateEfficiencyReport.Params,
@@ -132,29 +148,31 @@ export namespace generateEfficiencyReport {
 }
 
 /**
- * Aggregates all completed electrolysis runs into a canonical comparison report with ranked candidate output.
+ * Generates a comparison report text and overall efficiency metrics across all evaluated reactor design candidates.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"string">} candidateRanking
+ * @param {ActionParam.PrimitiveType<"integer">} candidatesEvaluated
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"timestamp">} [generatedAt]
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"boolean">} [isCanonicalOutput]
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
  * @param {ActionParam.PrimitiveType<"double">} overallEfficiencyPercent
- * @param {ActionParam.PrimitiveType<"string">} reportId
+ * @param {ActionParam.PrimitiveType<"string">} reportText
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface generateEfficiencyReport extends ActionDefinition<generateEfficiencyReport.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'generateEfficiencyReport';
-    description: 'Aggregates all completed electrolysis runs into a canonical comparison report with ranked candidate output.';
+    description: 'Generates a comparison report text and overall efficiency metrics across all evaluated reactor design candidates.';
     displayName: 'Generate Efficiency Report';
     modifiedEntities: {
       EfficiencyAnalysisReport: {

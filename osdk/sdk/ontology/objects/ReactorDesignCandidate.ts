@@ -1,7 +1,10 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
+import type { ElectrolysisRunRecord } from './ElectrolysisRunRecord.js';
 import type { ReactorFabricationRecord } from './ReactorFabricationRecord.js';
+import type { RepositoryAnchor } from './RepositoryAnchor.js';
+import type { SekaiShushuDomain } from './SekaiShushuDomain.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -17,31 +20,43 @@ import type {
 
 export namespace ReactorDesignCandidate {
   export type PropertyKeys =
-    | 'candidateId'
+    | 'candidateName'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'electrolyteType'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isLowTemperature'
-    | 'lastEvaluatedAt'
+    | 'isApproved'
+    | 'ontologyVerificationState'
     | 'operatingTemperatureCelsius'
+    | 'rankScore'
+    | 'repositoryAnchorId'
     | 'stackCount'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
+    readonly canonicalDomain: $SingleLinkAccessor<SekaiShushuDomain>;
     readonly fabricationRecords: ReactorFabricationRecord.ObjectSet;
+    readonly repositoryAnchor: $SingleLinkAccessor<RepositoryAnchor>;
+    readonly runRecords: ElectrolysisRunRecord.ObjectSet;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'CandidateId'
+     *   display name: 'CandidateName'
      */
-    readonly candidateId: $PropType['string'] | undefined;
+    readonly candidateName: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -81,21 +96,33 @@ export namespace ReactorDesignCandidate {
     /**
      *   property status: active
      *
-     *   display name: 'IsLowTemperature'
+     *   display name: 'IsApproved'
      */
-    readonly isLowTemperature: $PropType['boolean'] | undefined;
+    readonly isApproved: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'LastEvaluatedAt'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly lastEvaluatedAt: $PropType['timestamp'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
      *   display name: 'OperatingTemperatureCelsius'
      */
     readonly operatingTemperatureCelsius: $PropType['double'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RankScore'
+     */
+    readonly rankScore: $PropType['double'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -144,7 +171,7 @@ export interface ReactorDesignCandidate extends $ObjectTypeDefinition {
     strictProps: ReactorDesignCandidate.StrictProps;
     requiredProps: 'entityId';
     apiName: 'ReactorDesignCandidate';
-    description: 'A ranked low-temperature water electrolysis candidate evaluated by the deterministic design-comparison actor.';
+    description: 'A ranked low-temperature water electrolysis reactor candidate evaluated by the deterministic comparison actor.';
     displayName: 'Reactor Design Candidate';
     icon: {
       type: 'blueprint';
@@ -153,13 +180,16 @@ export interface ReactorDesignCandidate extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
+      canonicalDomain: $ObjectMetadata.Link<SekaiShushuDomain, false>;
       fabricationRecords: $ObjectMetadata.Link<ReactorFabricationRecord, true>;
+      repositoryAnchor: $ObjectMetadata.Link<RepositoryAnchor, false>;
+      runRecords: $ObjectMetadata.Link<ElectrolysisRunRecord, true>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
@@ -168,9 +198,15 @@ export interface ReactorDesignCandidate extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'CandidateId'
+       *   display name: 'CandidateName'
        */
-      candidateId: $PropertyDef<'string', 'nullable', 'single'>;
+      candidateName: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -210,21 +246,33 @@ export interface ReactorDesignCandidate extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsLowTemperature'
+       *   display name: 'IsApproved'
        */
-      isLowTemperature: $PropertyDef<'boolean', 'nullable', 'single'>;
+      isApproved: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'LastEvaluatedAt'
+       *   display name: 'OntologyVerificationState'
        */
-      lastEvaluatedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
        *   display name: 'OperatingTemperatureCelsius'
        */
       operatingTemperatureCelsius: $PropertyDef<'double', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RankScore'
+       */
+      rankScore: $PropertyDef<'double', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

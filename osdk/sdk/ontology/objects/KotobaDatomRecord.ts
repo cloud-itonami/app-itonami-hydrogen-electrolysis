@@ -17,24 +17,32 @@ import type {
 
 export namespace KotobaDatomRecord {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
-    | 'datomId'
+    | 'datomAttribute'
+    | 'datomTxId'
+    | 'datomValue'
     | 'egressPermitted'
     | 'emittedAt'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isValid'
-    | 'predicateKeyword'
-    | 'subjectEid'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly analysisReport: $SingleLinkAccessor<EfficiencyAnalysisReport>;
+    readonly sourceReport: $SingleLinkAccessor<EfficiencyAnalysisReport>;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -44,9 +52,21 @@ export namespace KotobaDatomRecord {
     /**
      *   property status: active
      *
-     *   display name: 'DatomId'
+     *   display name: 'DatomAttribute'
      */
-    readonly datomId: $PropType['string'] | undefined;
+    readonly datomAttribute: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'DatomTxId'
+     */
+    readonly datomTxId: $PropType['integer'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'DatomValue'
+     */
+    readonly datomValue: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -80,21 +100,15 @@ export namespace KotobaDatomRecord {
     /**
      *   property status: active
      *
-     *   display name: 'IsValid'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly isValid: $PropType['boolean'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'PredicateKeyword'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly predicateKeyword: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'SubjectEid'
-     */
-    readonly subjectEid: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -137,7 +151,7 @@ export interface KotobaDatomRecord extends $ObjectTypeDefinition {
     strictProps: KotobaDatomRecord.StrictProps;
     requiredProps: 'entityId';
     apiName: 'KotobaDatomRecord';
-    description: 'A datom-style record emitted by the kotoba layer for deploy dry-run and knowledge graph ingestion.';
+    description: 'A datom-style record emitted by the actor for Kotoba S-form knowledge graph ingestion.';
     displayName: 'Kotoba Datom Record';
     icon: {
       type: 'blueprint';
@@ -146,18 +160,24 @@ export interface KotobaDatomRecord extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      analysisReport: $ObjectMetadata.Link<EfficiencyAnalysisReport, false>;
+      sourceReport: $ObjectMetadata.Link<EfficiencyAnalysisReport, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -167,9 +187,21 @@ export interface KotobaDatomRecord extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'DatomId'
+       *   display name: 'DatomAttribute'
        */
-      datomId: $PropertyDef<'string', 'nullable', 'single'>;
+      datomAttribute: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'DatomTxId'
+       */
+      datomTxId: $PropertyDef<'integer', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'DatomValue'
+       */
+      datomValue: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -203,21 +235,15 @@ export interface KotobaDatomRecord extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsValid'
+       *   display name: 'OntologyVerificationState'
        */
-      isValid: $PropertyDef<'boolean', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'PredicateKeyword'
+       *   display name: 'RepositoryAnchorId'
        */
-      predicateKeyword: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'SubjectEid'
-       */
-      subjectEid: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

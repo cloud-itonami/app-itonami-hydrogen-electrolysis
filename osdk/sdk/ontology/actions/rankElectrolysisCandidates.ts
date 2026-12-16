@@ -11,10 +11,16 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace rankElectrolysisCandidates {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    candidateId: {
-      displayName: 'CandidateId';
+    candidateName: {
+      displayName: 'CandidateName';
       multiplicity: false;
       nullable: false;
+      type: 'string';
+    };
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
       type: 'string';
     };
     createdAt: {
@@ -53,23 +59,35 @@ export namespace rankElectrolysisCandidates {
       nullable: false;
       type: 'string';
     };
-    isLowTemperature: {
-      displayName: 'IsLowTemperature';
+    isApproved: {
+      displayName: 'IsApproved';
       multiplicity: false;
       nullable: true;
       type: 'boolean';
     };
-    lastEvaluatedAt: {
-      displayName: 'LastEvaluatedAt';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
       nullable: true;
-      type: 'timestamp';
+      type: 'string';
     };
     operatingTemperatureCelsius: {
       displayName: 'OperatingTemperatureCelsius';
       multiplicity: false;
       nullable: false;
       type: 'double';
+    };
+    rankScore: {
+      displayName: 'RankScore';
+      multiplicity: false;
+      nullable: true;
+      type: 'double';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
     };
     stackCount: {
       displayName: 'StackCount';
@@ -92,10 +110,12 @@ export namespace rankElectrolysisCandidates {
   };
 
   /**
-   * Re-ranks low-temperature water electrolysis candidates based on latest simulation results and updates the lastEvaluatedAt timestamp.
+   * Ranks low-temperature water electrolysis candidates by computing a composite efficiency score and updating the rankScore property.
    */
   export interface Params {
-    readonly candidateId: ActionParam.PrimitiveType<'string'>;
+    readonly candidateName: ActionParam.PrimitiveType<'string'>;
+
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
@@ -109,11 +129,15 @@ export namespace rankElectrolysisCandidates {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly isLowTemperature?: ActionParam.PrimitiveType<'boolean'> | null;
+    readonly isApproved?: ActionParam.PrimitiveType<'boolean'> | null;
 
-    readonly lastEvaluatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly operatingTemperatureCelsius: ActionParam.PrimitiveType<'double'>;
+
+    readonly rankScore?: ActionParam.PrimitiveType<'double'> | null;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly stackCount?: ActionParam.PrimitiveType<'integer'> | null;
 
@@ -125,7 +149,7 @@ export namespace rankElectrolysisCandidates {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Re-ranks low-temperature water electrolysis candidates based on latest simulation results and updates the lastEvaluatedAt timestamp.
+     * Ranks low-temperature water electrolysis candidates by computing a composite efficiency score and updating the rankScore property.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: rankElectrolysisCandidates.Params,
@@ -140,22 +164,25 @@ export namespace rankElectrolysisCandidates {
 }
 
 /**
- * Re-ranks low-temperature water electrolysis candidates based on latest simulation results and updates the lastEvaluatedAt timestamp.
+ * Ranks low-temperature water electrolysis candidates by computing a composite efficiency score and updating the rankScore property.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"string">} candidateId
+ * @param {ActionParam.PrimitiveType<"string">} candidateName
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} electrolyteType
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"boolean">} [isLowTemperature]
- * @param {ActionParam.PrimitiveType<"timestamp">} [lastEvaluatedAt]
+ * @param {ActionParam.PrimitiveType<"boolean">} [isApproved]
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
  * @param {ActionParam.PrimitiveType<"double">} operatingTemperatureCelsius
+ * @param {ActionParam.PrimitiveType<"double">} [rankScore]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"integer">} [stackCount]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
@@ -163,7 +190,7 @@ export namespace rankElectrolysisCandidates {
 export interface rankElectrolysisCandidates extends ActionDefinition<rankElectrolysisCandidates.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'rankElectrolysisCandidates';
-    description: 'Re-ranks low-temperature water electrolysis candidates based on latest simulation results and updates the lastEvaluatedAt timestamp.';
+    description: 'Ranks low-temperature water electrolysis candidates by computing a composite efficiency score and updating the rankScore property.';
     displayName: 'Rank Electrolysis Candidates';
     modifiedEntities: {
       ReactorDesignCandidate: {

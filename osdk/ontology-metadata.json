@@ -2,7 +2,7 @@
   "actionTypes": {
     "emit-kotoba-datoms": {
       "apiName": "emit-kotoba-datoms",
-      "description": "Emits datom-style records from the analysis report for knowledge graph ingestion and deploy dry-run validation.",
+      "description": "Emits datom-style records for Kotoba S-form knowledge graph ingestion from efficiency analysis results.",
       "displayName": "Emit Kotoba Datoms",
       "operations": [
         {
@@ -11,6 +11,15 @@
         }
       ],
       "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
@@ -20,12 +29,30 @@
           "required": true,
           "typeClasses": []
         },
-        "datomId": {
+        "datomAttribute": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "DatomId",
+          "displayName": "DatomAttribute",
+          "required": true,
+          "typeClasses": []
+        },
+        "datomTxId": {
+          "dataType": {
+            "type": "integer"
+          },
+          "description": "",
+          "displayName": "DatomTxId",
+          "required": true,
+          "typeClasses": []
+        },
+        "datomValue": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "DatomValue",
           "required": true,
           "typeClasses": []
         },
@@ -118,31 +145,22 @@
             }
           }
         },
-        "isValid": {
+        "ontologyVerificationState": {
           "dataType": {
-            "type": "boolean"
+            "type": "string"
           },
           "description": "",
-          "displayName": "IsValid",
+          "displayName": "OntologyVerificationState",
           "required": false,
           "typeClasses": []
         },
-        "predicateKeyword": {
+        "repositoryAnchorId": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "PredicateKeyword",
-          "required": true,
-          "typeClasses": []
-        },
-        "subjectEid": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "SubjectEid",
-          "required": true,
+          "displayName": "RepositoryAnchorId",
+          "required": false,
           "typeClasses": []
         },
         "updatedAt": {
@@ -169,7 +187,7 @@
     },
     "generate-efficiency-report": {
       "apiName": "generate-efficiency-report",
-      "description": "Aggregates all completed electrolysis runs into a canonical comparison report with ranked candidate output.",
+      "description": "Generates a comparison report text and overall efficiency metrics across all evaluated reactor design candidates.",
       "displayName": "Generate Efficiency Report",
       "operations": [
         {
@@ -178,13 +196,22 @@
         }
       ],
       "parameters": {
-        "candidateRanking": {
+        "candidatesEvaluated": {
+          "dataType": {
+            "type": "integer"
+          },
+          "description": "",
+          "displayName": "CandidatesEvaluated",
+          "required": true,
+          "typeClasses": []
+        },
+        "canonicalTargetId": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "CandidateRanking",
-          "required": true,
+          "displayName": "CanonicalTargetId",
+          "required": false,
           "typeClasses": []
         },
         "createdAt": {
@@ -285,12 +312,12 @@
             }
           }
         },
-        "isCanonicalOutput": {
+        "ontologyVerificationState": {
           "dataType": {
-            "type": "boolean"
+            "type": "string"
           },
           "description": "",
-          "displayName": "IsCanonicalOutput",
+          "displayName": "OntologyVerificationState",
           "required": false,
           "typeClasses": []
         },
@@ -303,13 +330,22 @@
           "required": true,
           "typeClasses": []
         },
-        "reportId": {
+        "reportText": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "ReportId",
+          "displayName": "ReportText",
           "required": true,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
           "typeClasses": []
         },
         "updatedAt": {
@@ -336,7 +372,7 @@
     },
     "initiate-electrolysis-run": {
       "apiName": "initiate-electrolysis-run",
-      "description": "Creates a new deterministic simulation run record for a sealed reactor closure and begins tracking hydrogen output.",
+      "description": "Initiates a simulated electrolysis run against a reactor design candidate using the SHA-pinned Kami Engine simulator interface.",
       "displayName": "Initiate Electrolysis Run",
       "operations": [
         {
@@ -345,6 +381,15 @@
         }
       ],
       "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
@@ -361,6 +406,15 @@
           "description": "",
           "displayName": "EgressPermitted",
           "required": true,
+          "typeClasses": []
+        },
+        "energyConsumptionKw": {
+          "dataType": {
+            "type": "double"
+          },
+          "description": "",
+          "displayName": "EnergyConsumptionKw",
+          "required": false,
           "typeClasses": []
         },
         "entityId": {
@@ -443,22 +497,22 @@
           "required": true,
           "typeClasses": []
         },
-        "isSimulationComplete": {
+        "ontologyVerificationState": {
           "dataType": {
-            "type": "boolean"
+            "type": "string"
           },
           "description": "",
-          "displayName": "IsSimulationComplete",
+          "displayName": "OntologyVerificationState",
           "required": false,
           "typeClasses": []
         },
-        "powerConsumptionKw": {
+        "repositoryAnchorId": {
           "dataType": {
-            "type": "double"
+            "type": "string"
           },
           "description": "",
-          "displayName": "PowerConsumptionKw",
-          "required": true,
+          "displayName": "RepositoryAnchorId",
+          "required": false,
           "typeClasses": []
         },
         "runId": {
@@ -470,12 +524,30 @@
           "required": true,
           "typeClasses": []
         },
-        "runStartedAt": {
+        "runStatus": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RunStatus",
+          "required": false,
+          "typeClasses": []
+        },
+        "simulatorShaPin": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "SimulatorShaPin",
+          "required": true,
+          "typeClasses": []
+        },
+        "startedAt": {
           "dataType": {
             "type": "timestamp"
           },
           "description": "",
-          "displayName": "RunStartedAt",
+          "displayName": "StartedAt",
           "required": false,
           "typeClasses": []
         },
@@ -503,7 +575,7 @@
     },
     "rank-electrolysis-candidates": {
       "apiName": "rank-electrolysis-candidates",
-      "description": "Re-ranks low-temperature water electrolysis candidates based on latest simulation results and updates the lastEvaluatedAt timestamp.",
+      "description": "Ranks low-temperature water electrolysis candidates by computing a composite efficiency score and updating the rankScore property.",
       "displayName": "Rank Electrolysis Candidates",
       "operations": [
         {
@@ -512,13 +584,22 @@
         }
       ],
       "parameters": {
-        "candidateId": {
+        "candidateName": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "CandidateId",
+          "displayName": "CandidateName",
           "required": true,
+          "typeClasses": []
+        },
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
           "typeClasses": []
         },
         "createdAt": {
@@ -619,21 +700,21 @@
             }
           }
         },
-        "isLowTemperature": {
+        "isApproved": {
           "dataType": {
             "type": "boolean"
           },
           "description": "",
-          "displayName": "IsLowTemperature",
+          "displayName": "IsApproved",
           "required": false,
           "typeClasses": []
         },
-        "lastEvaluatedAt": {
+        "ontologyVerificationState": {
           "dataType": {
-            "type": "timestamp"
+            "type": "string"
           },
           "description": "",
-          "displayName": "LastEvaluatedAt",
+          "displayName": "OntologyVerificationState",
           "required": false,
           "typeClasses": []
         },
@@ -644,6 +725,24 @@
           "description": "",
           "displayName": "OperatingTemperatureCelsius",
           "required": true,
+          "typeClasses": []
+        },
+        "rankScore": {
+          "dataType": {
+            "type": "double"
+          },
+          "description": "",
+          "displayName": "RankScore",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
           "typeClasses": []
         },
         "stackCount": {
@@ -679,7 +778,7 @@
     },
     "seal-reactor-closure": {
       "apiName": "seal-reactor-closure",
-      "description": "Marks a fabricated reactor as sealed after leak integrity testing and records the seal pressure.",
+      "description": "Applies a containment seal to a fabricated reactor, recording seal pressure and marking the closure as sealed.",
       "displayName": "Seal Reactor Closure",
       "operations": [
         {
@@ -688,22 +787,31 @@
         }
       ],
       "parameters": {
-        "closedAt": {
-          "dataType": {
-            "type": "timestamp"
-          },
-          "description": "",
-          "displayName": "ClosedAt",
-          "required": false,
-          "typeClasses": []
-        },
-        "closureId": {
+        "canonicalTargetId": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "ClosureId",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
+        "closureSealId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ClosureSealId",
           "required": true,
+          "typeClasses": []
+        },
+        "closureTimestamp": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "ClosureTimestamp",
+          "required": false,
           "typeClasses": []
         },
         "createdAt": {
@@ -801,16 +909,25 @@
           },
           "description": "",
           "displayName": "IsSealed",
-          "required": false,
+          "required": true,
           "typeClasses": []
         },
-        "leakTestResult": {
+        "ontologyVerificationState": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "LeakTestResult",
-          "required": true,
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
           "typeClasses": []
         },
         "sealPressurePa": {
@@ -847,117 +964,109 @@
   },
   "actionTypesFullMetadata": {},
   "interfaceTypes": {
-    "DomainGovernedArtifact": {
+    "gov.DomainGovernedArtifact": {
       "allExtendsInterfaces": [],
       "allLinks": {},
       "allProperties": {
-        "egressPermitted": {
-          "apiName": "egressPermitted",
+        "gov.egressPermitted": {
+          "apiName": "gov.egressPermitted",
           "dataType": {
             "type": "boolean"
           },
-          "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-          "displayName": "Egress Permitted",
+          "displayName": "gov.egressPermitted",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.egressPermitted",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.egressPermitted",
           "typeClasses": []
         },
-        "executionMode": {
-          "apiName": "executionMode",
+        "gov.executionMode": {
+          "apiName": "gov.executionMode",
           "dataType": {
             "type": "string"
           },
-          "description": "Palantir OSDK governed execution mode.",
-          "displayName": "Execution Mode",
+          "displayName": "gov.executionMode",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.executionMode",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.executionMode",
           "typeClasses": []
         },
-        "governanceStatus": {
-          "apiName": "governanceStatus",
+        "gov.governanceStatus": {
+          "apiName": "gov.governanceStatus",
           "dataType": {
             "type": "string"
           },
-          "description": "Fail-closed OSDK governance state.",
-          "displayName": "Governance Status",
+          "displayName": "gov.governanceStatus",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.governanceStatus",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.governanceStatus",
           "typeClasses": []
         },
-        "validationDigest": {
-          "apiName": "validationDigest",
+        "gov.validationDigest": {
+          "apiName": "gov.validationDigest",
           "dataType": {
             "type": "string"
           },
-          "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-          "displayName": "Validation Digest",
+          "displayName": "gov.validationDigest",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.validationDigest",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.validationDigest",
           "typeClasses": []
         }
       },
       "allPropertiesV2": {},
-      "apiName": "DomainGovernedArtifact",
-      "description": "Common governed interface for cloud-itonami/app-itonami-hydrogen-electrolysis under ADR-2608130100 and ADR-0093.",
+      "apiName": "gov.DomainGovernedArtifact",
+      "description": "Canonical governed artifact interface imported from west-manifest governance-core.",
       "displayName": "DomainGovernedArtifact",
       "extendsInterfaces": [],
       "implementedByObjectTypes": [],
       "links": {},
       "properties": {
-        "egressPermitted": {
-          "apiName": "egressPermitted",
+        "gov.egressPermitted": {
+          "apiName": "gov.egressPermitted",
           "dataType": {
             "type": "boolean"
           },
-          "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-          "displayName": "Egress Permitted",
+          "displayName": "gov.egressPermitted",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.egressPermitted",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.egressPermitted",
           "typeClasses": []
         },
-        "executionMode": {
-          "apiName": "executionMode",
+        "gov.executionMode": {
+          "apiName": "gov.executionMode",
           "dataType": {
             "type": "string"
           },
-          "description": "Palantir OSDK governed execution mode.",
-          "displayName": "Execution Mode",
+          "displayName": "gov.executionMode",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.executionMode",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.executionMode",
           "typeClasses": []
         },
-        "governanceStatus": {
-          "apiName": "governanceStatus",
+        "gov.governanceStatus": {
+          "apiName": "gov.governanceStatus",
           "dataType": {
             "type": "string"
           },
-          "description": "Fail-closed OSDK governance state.",
-          "displayName": "Governance Status",
+          "displayName": "gov.governanceStatus",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.governanceStatus",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.governanceStatus",
           "typeClasses": []
         },
-        "validationDigest": {
-          "apiName": "validationDigest",
+        "gov.validationDigest": {
+          "apiName": "gov.validationDigest",
           "dataType": {
             "type": "string"
           },
-          "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-          "displayName": "Validation Digest",
+          "displayName": "gov.validationDigest",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.validationDigest",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.validationDigest",
           "typeClasses": []
         }
       },
       "propertiesV2": {},
-      "rid": "ri.interface.DomainGovernedArtifact"
+      "rid": "ri.interface.gov.DomainGovernedArtifact"
     }
   },
   "objectTypes": {
     "EfficiencyAnalysisReport": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -970,7 +1079,7 @@
           "cardinality": "ONE",
           "displayName": "runRecord",
           "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.ElectrolysisRunRecord.run-contributes-to-analysis.EfficiencyAnalysisReport",
+          "linkTypeRid": "ri.ElectrolysisRunRecord.run-contributes-to-report.EfficiencyAnalysisReport",
           "objectTypeApiName": "ElectrolysisRunRecord",
           "status": "ACTIVE"
         },
@@ -978,7 +1087,7 @@
           "apiName": "datomRecords",
           "cardinality": "MANY",
           "displayName": "datomRecords",
-          "linkTypeRid": "ri.EfficiencyAnalysisReport.analysis-emits-datoms.KotobaDatomRecord",
+          "linkTypeRid": "ri.EfficiencyAnalysisReport.report-emits-datom.KotobaDatomRecord",
           "objectTypeApiName": "KotobaDatomRecord",
           "status": "ACTIVE"
         }
@@ -987,7 +1096,7 @@
         "aliases": [],
         "apiName": "EfficiencyAnalysisReport",
         "datasources": [],
-        "description": "Artifact produced by the analyze method ranking and comparing electrolysis efficiency across design candidates.",
+        "description": "A generated report comparing hydrogen production efficiency across reactor candidates.",
         "displayName": "Efficiency Analysis Report",
         "icon": {
           "color": "#2D72D2",
@@ -997,12 +1106,24 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
-          "candidateRanking": {
+          "candidatesEvaluated": {
+            "dataType": {
+              "type": "integer"
+            },
+            "displayName": "CandidatesEvaluated",
+            "rid": "ri.EfficiencyAnalysisReport.candidatesEvaluated",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "canonicalTargetId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "CandidateRanking",
-            "rid": "ri.EfficiencyAnalysisReport.candidateRanking",
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.EfficiencyAnalysisReport.canonicalTargetId",
             "status": {
               "type": "active"
             },
@@ -1081,12 +1202,12 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isCanonicalOutput": {
+          "ontologyVerificationState": {
             "dataType": {
-              "type": "boolean"
+              "type": "string"
             },
-            "displayName": "IsCanonicalOutput",
-            "rid": "ri.EfficiencyAnalysisReport.isCanonicalOutput",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.EfficiencyAnalysisReport.ontologyVerificationState",
             "status": {
               "type": "active"
             },
@@ -1105,12 +1226,24 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "reportId": {
+          "reportText": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "ReportId",
-            "rid": "ri.EfficiencyAnalysisReport.reportId",
+            "displayName": "ReportText",
+            "rid": "ri.EfficiencyAnalysisReport.reportText",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.EfficiencyAnalysisReport.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1151,7 +1284,7 @@
     "ElectrolysisRunRecord": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1160,19 +1293,19 @@
       },
       "linkTypes": [
         {
-          "apiName": "closureRecord",
+          "apiName": "designCandidate",
           "cardinality": "ONE",
-          "displayName": "closureRecord",
+          "displayName": "designCandidate",
           "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.ReactorClosureRecord.closure-has-electrolysis-run.ElectrolysisRunRecord",
-          "objectTypeApiName": "ReactorClosureRecord",
+          "linkTypeRid": "ri.ReactorDesignCandidate.candidate-has-run.ElectrolysisRunRecord",
+          "objectTypeApiName": "ReactorDesignCandidate",
           "status": "ACTIVE"
         },
         {
-          "apiName": "analysisReports",
+          "apiName": "contributingReports",
           "cardinality": "MANY",
-          "displayName": "analysisReports",
-          "linkTypeRid": "ri.ElectrolysisRunRecord.run-contributes-to-analysis.EfficiencyAnalysisReport",
+          "displayName": "contributingReports",
+          "linkTypeRid": "ri.ElectrolysisRunRecord.run-contributes-to-report.EfficiencyAnalysisReport",
           "objectTypeApiName": "EfficiencyAnalysisReport",
           "status": "ACTIVE"
         }
@@ -1181,7 +1314,7 @@
         "aliases": [],
         "apiName": "ElectrolysisRunRecord",
         "datasources": [],
-        "description": "Artifact produced by the electrolysis method capturing a deterministic simulation run of hydrogen generation.",
+        "description": "A record of a simulated electrolysis run initiated against a reactor design candidate.",
         "displayName": "Electrolysis Run Record",
         "icon": {
           "color": "#2D72D2",
@@ -1191,6 +1324,18 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.ElectrolysisRunRecord.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
@@ -1209,6 +1354,18 @@
             },
             "displayName": "EgressPermitted",
             "rid": "ri.ElectrolysisRunRecord.egressPermitted",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "energyConsumptionKw": {
+            "dataType": {
+              "type": "double"
+            },
+            "displayName": "EnergyConsumptionKw",
+            "rid": "ri.ElectrolysisRunRecord.energyConsumptionKw",
             "status": {
               "type": "active"
             },
@@ -1263,24 +1420,24 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isSimulationComplete": {
+          "ontologyVerificationState": {
             "dataType": {
-              "type": "boolean"
+              "type": "string"
             },
-            "displayName": "IsSimulationComplete",
-            "rid": "ri.ElectrolysisRunRecord.isSimulationComplete",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.ElectrolysisRunRecord.ontologyVerificationState",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "powerConsumptionKw": {
+          "repositoryAnchorId": {
             "dataType": {
-              "type": "double"
+              "type": "string"
             },
-            "displayName": "PowerConsumptionKw",
-            "rid": "ri.ElectrolysisRunRecord.powerConsumptionKw",
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.ElectrolysisRunRecord.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1299,12 +1456,36 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "runStartedAt": {
+          "runStatus": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RunStatus",
+            "rid": "ri.ElectrolysisRunRecord.runStatus",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "simulatorShaPin": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "SimulatorShaPin",
+            "rid": "ri.ElectrolysisRunRecord.simulatorShaPin",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "startedAt": {
             "dataType": {
               "type": "timestamp"
             },
-            "displayName": "RunStartedAt",
-            "rid": "ri.ElectrolysisRunRecord.runStartedAt",
+            "displayName": "StartedAt",
+            "rid": "ri.ElectrolysisRunRecord.startedAt",
             "status": {
               "type": "active"
             },
@@ -1345,7 +1526,7 @@
     "KotobaDatomRecord": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1354,11 +1535,11 @@
       },
       "linkTypes": [
         {
-          "apiName": "analysisReport",
+          "apiName": "sourceReport",
           "cardinality": "ONE",
-          "displayName": "analysisReport",
+          "displayName": "sourceReport",
           "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.EfficiencyAnalysisReport.analysis-emits-datoms.KotobaDatomRecord",
+          "linkTypeRid": "ri.EfficiencyAnalysisReport.report-emits-datom.KotobaDatomRecord",
           "objectTypeApiName": "EfficiencyAnalysisReport",
           "status": "ACTIVE"
         }
@@ -1367,7 +1548,7 @@
         "aliases": [],
         "apiName": "KotobaDatomRecord",
         "datasources": [],
-        "description": "A datom-style record emitted by the kotoba layer for deploy dry-run and knowledge graph ingestion.",
+        "description": "A datom-style record emitted by the actor for Kotoba S-form knowledge graph ingestion.",
         "displayName": "Kotoba Datom Record",
         "icon": {
           "color": "#2D72D2",
@@ -1377,6 +1558,18 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.KotobaDatomRecord.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
@@ -1389,12 +1582,36 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "datomId": {
+          "datomAttribute": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "DatomId",
-            "rid": "ri.KotobaDatomRecord.datomId",
+            "displayName": "DatomAttribute",
+            "rid": "ri.KotobaDatomRecord.datomAttribute",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "datomTxId": {
+            "dataType": {
+              "type": "integer"
+            },
+            "displayName": "DatomTxId",
+            "rid": "ri.KotobaDatomRecord.datomTxId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "datomValue": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "DatomValue",
+            "rid": "ri.KotobaDatomRecord.datomValue",
             "status": {
               "type": "active"
             },
@@ -1461,36 +1678,24 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isValid": {
+          "ontologyVerificationState": {
             "dataType": {
-              "type": "boolean"
+              "type": "string"
             },
-            "displayName": "IsValid",
-            "rid": "ri.KotobaDatomRecord.isValid",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.KotobaDatomRecord.ontologyVerificationState",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "predicateKeyword": {
+          "repositoryAnchorId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "PredicateKeyword",
-            "rid": "ri.KotobaDatomRecord.predicateKeyword",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "subjectEid": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "SubjectEid",
-            "rid": "ri.KotobaDatomRecord.subjectEid",
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.KotobaDatomRecord.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1531,7 +1736,7 @@
     "ReactorClosureRecord": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1544,16 +1749,8 @@
           "cardinality": "ONE",
           "displayName": "fabricationRecord",
           "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.ReactorFabricationRecord.fabrication-has-closure.ReactorClosureRecord",
+          "linkTypeRid": "ri.ReactorFabricationRecord.fabrication-sealed-by.ReactorClosureRecord",
           "objectTypeApiName": "ReactorFabricationRecord",
-          "status": "ACTIVE"
-        },
-        {
-          "apiName": "runRecords",
-          "cardinality": "MANY",
-          "displayName": "runRecords",
-          "linkTypeRid": "ri.ReactorClosureRecord.closure-has-electrolysis-run.ElectrolysisRunRecord",
-          "objectTypeApiName": "ElectrolysisRunRecord",
           "status": "ACTIVE"
         }
       ],
@@ -1561,7 +1758,7 @@
         "aliases": [],
         "apiName": "ReactorClosureRecord",
         "datasources": [],
-        "description": "Artifact produced by the reactor_closure method documenting the sealed state of a fabricated reactor vessel.",
+        "description": "A sealed closure record for a fabricated reactor, enforcing containment integrity.",
         "displayName": "Reactor Closure Record",
         "icon": {
           "color": "#2D72D2",
@@ -1571,24 +1768,36 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
-          "closedAt": {
+          "canonicalTargetId": {
             "dataType": {
-              "type": "timestamp"
+              "type": "string"
             },
-            "displayName": "ClosedAt",
-            "rid": "ri.ReactorClosureRecord.closedAt",
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.ReactorClosureRecord.canonicalTargetId",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "closureId": {
+          "closureSealId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "ClosureId",
-            "rid": "ri.ReactorClosureRecord.closureId",
+            "displayName": "ClosureSealId",
+            "rid": "ri.ReactorClosureRecord.closureSealId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "closureTimestamp": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "ClosureTimestamp",
+            "rid": "ri.ReactorClosureRecord.closureTimestamp",
             "status": {
               "type": "active"
             },
@@ -1667,12 +1876,24 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "leakTestResult": {
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "LeakTestResult",
-            "rid": "ri.ReactorClosureRecord.leakTestResult",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.ReactorClosureRecord.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.ReactorClosureRecord.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1725,7 +1946,7 @@
     "ReactorDesignCandidate": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1734,11 +1955,37 @@
       },
       "linkTypes": [
         {
+          "apiName": "runRecords",
+          "cardinality": "MANY",
+          "displayName": "runRecords",
+          "linkTypeRid": "ri.ReactorDesignCandidate.candidate-has-run.ElectrolysisRunRecord",
+          "objectTypeApiName": "ElectrolysisRunRecord",
+          "status": "ACTIVE"
+        },
+        {
           "apiName": "fabricationRecords",
           "cardinality": "MANY",
           "displayName": "fabricationRecords",
-          "linkTypeRid": "ri.ReactorDesignCandidate.candidate-has-fabrication.ReactorFabricationRecord",
+          "linkTypeRid": "ri.ReactorDesignCandidate.candidate-fabricated-as.ReactorFabricationRecord",
           "objectTypeApiName": "ReactorFabricationRecord",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "repositoryAnchor",
+          "cardinality": "ONE",
+          "displayName": "repositoryAnchor",
+          "foreignKeyPropertyApiName": "repositoryAnchorId",
+          "linkTypeRid": "ri.gov.RepositoryAnchor.hydrogen-electrolysis-design-to-repository-anchor.ReactorDesignCandidate",
+          "objectTypeApiName": "gov.RepositoryAnchor",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "canonicalDomain",
+          "cardinality": "ONE",
+          "displayName": "canonicalDomain",
+          "foreignKeyPropertyApiName": "canonicalTargetId",
+          "linkTypeRid": "ri.oac.SekaiShushuDomain.hydrogen-electrolysis-design-to-canonical-parent.ReactorDesignCandidate",
+          "objectTypeApiName": "oac.SekaiShushuDomain",
           "status": "ACTIVE"
         }
       ],
@@ -1746,7 +1993,7 @@
         "aliases": [],
         "apiName": "ReactorDesignCandidate",
         "datasources": [],
-        "description": "A ranked low-temperature water electrolysis candidate evaluated by the deterministic design-comparison actor.",
+        "description": "A ranked low-temperature water electrolysis reactor candidate evaluated by the deterministic comparison actor.",
         "displayName": "Reactor Design Candidate",
         "icon": {
           "color": "#2D72D2",
@@ -1756,12 +2003,24 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
-          "candidateId": {
+          "candidateName": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "CandidateId",
-            "rid": "ri.ReactorDesignCandidate.candidateId",
+            "displayName": "CandidateName",
+            "rid": "ri.ReactorDesignCandidate.candidateName",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.ReactorDesignCandidate.canonicalTargetId",
             "status": {
               "type": "active"
             },
@@ -1840,24 +2099,24 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isLowTemperature": {
+          "isApproved": {
             "dataType": {
               "type": "boolean"
             },
-            "displayName": "IsLowTemperature",
-            "rid": "ri.ReactorDesignCandidate.isLowTemperature",
+            "displayName": "IsApproved",
+            "rid": "ri.ReactorDesignCandidate.isApproved",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "lastEvaluatedAt": {
+          "ontologyVerificationState": {
             "dataType": {
-              "type": "timestamp"
+              "type": "string"
             },
-            "displayName": "LastEvaluatedAt",
-            "rid": "ri.ReactorDesignCandidate.lastEvaluatedAt",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.ReactorDesignCandidate.ontologyVerificationState",
             "status": {
               "type": "active"
             },
@@ -1870,6 +2129,30 @@
             },
             "displayName": "OperatingTemperatureCelsius",
             "rid": "ri.ReactorDesignCandidate.operatingTemperatureCelsius",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "rankScore": {
+            "dataType": {
+              "type": "double"
+            },
+            "displayName": "RankScore",
+            "rid": "ri.ReactorDesignCandidate.rankScore",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.ReactorDesignCandidate.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1922,7 +2205,7 @@
     "ReactorFabricationRecord": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1935,7 +2218,7 @@
           "cardinality": "ONE",
           "displayName": "designCandidate",
           "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.ReactorDesignCandidate.candidate-has-fabrication.ReactorFabricationRecord",
+          "linkTypeRid": "ri.ReactorDesignCandidate.candidate-fabricated-as.ReactorFabricationRecord",
           "objectTypeApiName": "ReactorDesignCandidate",
           "status": "ACTIVE"
         },
@@ -1943,7 +2226,7 @@
           "apiName": "closureRecords",
           "cardinality": "MANY",
           "displayName": "closureRecords",
-          "linkTypeRid": "ri.ReactorFabricationRecord.fabrication-has-closure.ReactorClosureRecord",
+          "linkTypeRid": "ri.ReactorFabricationRecord.fabrication-sealed-by.ReactorClosureRecord",
           "objectTypeApiName": "ReactorClosureRecord",
           "status": "ACTIVE"
         }
@@ -1952,7 +2235,7 @@
         "aliases": [],
         "apiName": "ReactorFabricationRecord",
         "datasources": [],
-        "description": "Artifact produced by the reactor_fab method documenting fabrication steps and material provenance for a reactor design.",
+        "description": "A record tracking the fabrication process of a selected reactor design candidate.",
         "displayName": "Reactor Fabrication Record",
         "icon": {
           "color": "#2D72D2",
@@ -1962,6 +2245,30 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.ReactorFabricationRecord.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "completedAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "CompletedAt",
+            "rid": "ri.ReactorFabricationRecord.completedAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
@@ -2010,24 +2317,24 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "fabricationCompletedAt": {
+          "fabricationBatchId": {
             "dataType": {
-              "type": "timestamp"
+              "type": "string"
             },
-            "displayName": "FabricationCompletedAt",
-            "rid": "ri.ReactorFabricationRecord.fabricationCompletedAt",
+            "displayName": "FabricationBatchId",
+            "rid": "ri.ReactorFabricationRecord.fabricationBatchId",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "fabricationId": {
+          "fabricationStatus": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "FabricationId",
-            "rid": "ri.ReactorFabricationRecord.fabricationId",
+            "displayName": "FabricationStatus",
+            "rid": "ri.ReactorFabricationRecord.fabricationStatus",
             "status": {
               "type": "active"
             },
@@ -2046,24 +2353,36 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isQualityPass": {
+          "ontologyVerificationState": {
             "dataType": {
-              "type": "boolean"
+              "type": "string"
             },
-            "displayName": "IsQualityPass",
-            "rid": "ri.ReactorFabricationRecord.isQualityPass",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.ReactorFabricationRecord.ontologyVerificationState",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "materialSpec": {
+          "qualityCheckPassed": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "QualityCheckPassed",
+            "rid": "ri.ReactorFabricationRecord.qualityCheckPassed",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "MaterialSpec",
-            "rid": "ri.ReactorFabricationRecord.materialSpec",
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.ReactorFabricationRecord.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -2112,54 +2431,176 @@
         "titleProperty": "entityId"
       },
       "sharedPropertyTypeMapping": {}
+    },
+    "gov.RepositoryAnchor": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {},
+      "linkTypes": [
+        {
+          "apiName": "hydrogenElectrolysisDesignGovernedRecords",
+          "cardinality": "MANY",
+          "displayName": "hydrogenElectrolysisDesignGovernedRecords",
+          "linkTypeRid": "ri.gov.RepositoryAnchor.hydrogen-electrolysis-design-to-repository-anchor.ReactorDesignCandidate",
+          "objectTypeApiName": "ReactorDesignCandidate",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "gov.RepositoryAnchor",
+        "datasources": [],
+        "displayName": "Repository Anchor",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "repoId",
+        "properties": {
+          "org": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Owned Organization",
+            "rid": "ri.gov.RepositoryAnchor.org",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repoId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Repository ID",
+            "rid": "ri.gov.RepositoryAnchor.repoId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "verificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Verification State",
+            "rid": "ri.gov.RepositoryAnchor.verificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.gov.RepositoryAnchor",
+        "status": "ACTIVE",
+        "titleProperty": "repoId"
+      },
+      "sharedPropertyTypeMapping": {}
+    },
+    "oac.SekaiShushuDomain": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {},
+      "linkTypes": [
+        {
+          "apiName": "hydrogenElectrolysisDesignDomainItems",
+          "cardinality": "MANY",
+          "displayName": "hydrogenElectrolysisDesignDomainItems",
+          "linkTypeRid": "ri.oac.SekaiShushuDomain.hydrogen-electrolysis-design-to-canonical-parent.ReactorDesignCandidate",
+          "objectTypeApiName": "ReactorDesignCandidate",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "oac.SekaiShushuDomain",
+        "datasources": [],
+        "displayName": "Sekai Shushu Domain",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "domainId",
+        "properties": {
+          "canonicalCode": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Canonical Code",
+            "rid": "ri.oac.SekaiShushuDomain.canonicalCode",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "domainId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Canonical Parent ID",
+            "rid": "ri.oac.SekaiShushuDomain.domainId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.oac.SekaiShushuDomain",
+        "status": "ACTIVE",
+        "titleProperty": "domainId"
+      },
+      "sharedPropertyTypeMapping": {}
     }
   },
   "ontology": {
     "apiName": "cloudItonamiAppItonamiHydrogenElectrolysis",
-    "description": "Ontology for comparing low-temperature water electrolysis reactor designs, tracking fabrication, closure, control, and efficiency analysis artifacts within the Itonami hydrogen-electrolysis actor.",
+    "description": "Deterministic design-comparison ontology for ranking low-temperature water electrolysis reactor candidates, tracking fabrication and closure records, and emitting Kotoba datom-style efficiency reports",
     "displayName": "Hydrogen Electrolysis Design Ontology",
     "rid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-hydrogen-electrolysis-v1"
   },
   "queryTypes": {},
   "sharedPropertyTypes": {
-    "egressPermitted": {
-      "apiName": "egressPermitted",
+    "gov.egressPermitted": {
+      "apiName": "gov.egressPermitted",
       "dataType": {
         "type": "boolean"
       },
-      "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-      "displayName": "Egress Permitted",
-      "rid": "ri.spt.egressPermitted",
+      "displayName": "gov.egressPermitted",
+      "rid": "ri.spt.gov.egressPermitted",
       "typeClasses": []
     },
-    "executionMode": {
-      "apiName": "executionMode",
+    "gov.executionMode": {
+      "apiName": "gov.executionMode",
       "dataType": {
         "type": "string"
       },
-      "description": "Palantir OSDK governed execution mode.",
-      "displayName": "Execution Mode",
-      "rid": "ri.spt.executionMode",
+      "displayName": "gov.executionMode",
+      "rid": "ri.spt.gov.executionMode",
       "typeClasses": []
     },
-    "governanceStatus": {
-      "apiName": "governanceStatus",
+    "gov.governanceStatus": {
+      "apiName": "gov.governanceStatus",
       "dataType": {
         "type": "string"
       },
-      "description": "Fail-closed OSDK governance state.",
-      "displayName": "Governance Status",
-      "rid": "ri.spt.governanceStatus",
+      "displayName": "gov.governanceStatus",
+      "rid": "ri.spt.gov.governanceStatus",
       "typeClasses": []
     },
-    "validationDigest": {
-      "apiName": "validationDigest",
+    "gov.validationDigest": {
+      "apiName": "gov.validationDigest",
       "dataType": {
         "type": "string"
       },
-      "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-      "displayName": "Validation Digest",
-      "rid": "ri.spt.validationDigest",
+      "displayName": "gov.validationDigest",
+      "rid": "ri.spt.gov.validationDigest",
       "typeClasses": []
     }
   },
