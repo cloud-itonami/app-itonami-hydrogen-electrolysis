@@ -1,5 +1,5 @@
 export type $ExpectedClientVersion = '2.96.0';
-export const $osdkMetadata = { extraUserAgent: '@itonami/hydrogen-electrolysis-design-comparison-osdk/1' };
+export const $osdkMetadata = { extraUserAgent: '@itonami/hydrogen-electrolysis-design-osdk/1' };
 
 export const $ontologyRid = 'ri.ontology.main.ontology.cloud-itonami-app-itonami-hydrogen-electrolysis-v1';
 /**

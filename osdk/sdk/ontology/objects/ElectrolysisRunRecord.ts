@@ -1,7 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { ReactorClosureRecord } from './ReactorClosureRecord.js';
+import type { ReactorDesignCandidate } from './ReactorDesignCandidate.js';
 import type { EfficiencyAnalysisReport } from './EfficiencyAnalysisReport.js';
 import type {
   PropertyKeys as $PropertyKeys,
@@ -18,25 +18,35 @@ import type {
 
 export namespace ElectrolysisRunRecord {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
+    | 'energyConsumptionKw'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
     | 'hydrogenOutputLitersPerHour'
-    | 'isSimulationComplete'
-    | 'powerConsumptionKw'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
     | 'runId'
-    | 'runStartedAt'
+    | 'runStatus'
+    | 'simulatorShaPin'
+    | 'startedAt'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly analysisReports: EfficiencyAnalysisReport.ObjectSet;
-    readonly closureRecord: $SingleLinkAccessor<ReactorClosureRecord>;
+    readonly contributingReports: EfficiencyAnalysisReport.ObjectSet;
+    readonly designCandidate: $SingleLinkAccessor<ReactorDesignCandidate>;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -49,6 +59,12 @@ export namespace ElectrolysisRunRecord {
      *   display name: 'EgressPermitted'
      */
     readonly egressPermitted: $PropType['boolean'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'EnergyConsumptionKw'
+     */
+    readonly energyConsumptionKw: $PropType['double'] | undefined;
     /**
      *   property status: active
      *
@@ -76,15 +92,15 @@ export namespace ElectrolysisRunRecord {
     /**
      *   property status: active
      *
-     *   display name: 'IsSimulationComplete'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly isSimulationComplete: $PropType['boolean'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'PowerConsumptionKw'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly powerConsumptionKw: $PropType['double'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -94,9 +110,21 @@ export namespace ElectrolysisRunRecord {
     /**
      *   property status: active
      *
-     *   display name: 'RunStartedAt'
+     *   display name: 'RunStatus'
      */
-    readonly runStartedAt: $PropType['timestamp'] | undefined;
+    readonly runStatus: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'SimulatorShaPin'
+     */
+    readonly simulatorShaPin: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'StartedAt'
+     */
+    readonly startedAt: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
@@ -139,7 +167,7 @@ export interface ElectrolysisRunRecord extends $ObjectTypeDefinition {
     strictProps: ElectrolysisRunRecord.StrictProps;
     requiredProps: 'entityId';
     apiName: 'ElectrolysisRunRecord';
-    description: 'Artifact produced by the electrolysis method capturing a deterministic simulation run of hydrogen generation.';
+    description: 'A record of a simulated electrolysis run initiated against a reactor design candidate.';
     displayName: 'Electrolysis Run Record';
     icon: {
       type: 'blueprint';
@@ -148,19 +176,25 @@ export interface ElectrolysisRunRecord extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      analysisReports: $ObjectMetadata.Link<EfficiencyAnalysisReport, true>;
-      closureRecord: $ObjectMetadata.Link<ReactorClosureRecord, false>;
+      contributingReports: $ObjectMetadata.Link<EfficiencyAnalysisReport, true>;
+      designCandidate: $ObjectMetadata.Link<ReactorDesignCandidate, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -173,6 +207,12 @@ export interface ElectrolysisRunRecord extends $ObjectTypeDefinition {
        *   display name: 'EgressPermitted'
        */
       egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'EnergyConsumptionKw'
+       */
+      energyConsumptionKw: $PropertyDef<'double', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -200,15 +240,15 @@ export interface ElectrolysisRunRecord extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsSimulationComplete'
+       *   display name: 'OntologyVerificationState'
        */
-      isSimulationComplete: $PropertyDef<'boolean', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'PowerConsumptionKw'
+       *   display name: 'RepositoryAnchorId'
        */
-      powerConsumptionKw: $PropertyDef<'double', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -218,9 +258,21 @@ export interface ElectrolysisRunRecord extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'RunStartedAt'
+       *   display name: 'RunStatus'
        */
-      runStartedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      runStatus: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'SimulatorShaPin'
+       */
+      simulatorShaPin: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'StartedAt'
+       */
+      startedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *

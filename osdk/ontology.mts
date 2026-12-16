@@ -1,9 +1,12 @@
 import {
+  type InterfaceType,
+  type ObjectType,
+  OntologyEntityTypeEnum,
   defineCreateObjectAction,
-  defineInterface,
   defineLink,
   defineObject,
-  defineSharedPropertyType,
+  importOntologyEntity,
+  importSharedPropertyType,
 } from "@osdk/maker";
 
 const str = () => ({ type: "string" as const });
@@ -31,51 +34,92 @@ const reqChoice = (values: readonly string[]) => ({
   allowedValues: oneOf(values),
 });
 
-export const sptValidationDigest = defineSharedPropertyType({
+// Canonical SharedPropertyTypes imported from com-junkawasaki/west-manifest governance-core (zero local duplication)
+export const sptValidationDigest = importSharedPropertyType({
   apiName: "validationDigest",
-  displayName: "Validation Digest",
-  type: "string",
-  description: "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
+  packageName: "gov",
+  typeHint: "string",
 });
-export const sptExecutionMode = defineSharedPropertyType({
+export const sptExecutionMode = importSharedPropertyType({
   apiName: "executionMode",
-  displayName: "Execution Mode",
-  type: "string",
-  description: "Palantir OSDK governed execution mode.",
+  packageName: "gov",
+  typeHint: "string",
 });
-export const sptEgressPermitted = defineSharedPropertyType({
+export const sptEgressPermitted = importSharedPropertyType({
   apiName: "egressPermitted",
-  displayName: "Egress Permitted",
-  type: "boolean",
-  description: "Green-Cross ADR-2608130100 egress posture (false by default).",
+  packageName: "gov",
+  typeHint: "boolean",
 });
-export const sptGovernanceStatus = defineSharedPropertyType({
+export const sptGovernanceStatus = importSharedPropertyType({
   apiName: "governanceStatus",
-  displayName: "Governance Status",
-  type: "string",
-  description: "Fail-closed OSDK governance state.",
+  packageName: "gov",
+  typeHint: "string",
 });
 
-export const domainGovernedArtifact = defineInterface({
-  apiName: "DomainGovernedArtifact",
-  displayName: "DomainGovernedArtifact",
-  description: "Common governed interface for cloud-itonami/app-itonami-hydrogen-electrolysis under ADR-2608130100 and ADR-0093.",
-  properties: {
-    validationDigest: sptValidationDigest,
-    executionMode: sptExecutionMode,
-    egressPermitted: sptEgressPermitted,
-    governanceStatus: sptGovernanceStatus,
+// Canonical InterfaceType imported from west-manifest.governance-core
+export const extDomainGovernedArtifact = {
+  __type: OntologyEntityTypeEnum.INTERFACE_TYPE,
+  apiName: "gov.DomainGovernedArtifact",
+  displayMetadata: {
+    displayName: "DomainGovernedArtifact",
+    description: "Canonical governed artifact interface imported from west-manifest governance-core.",
   },
-});
+  status: { type: "active" as const },
+  extendsInterfaces: [],
+  links: [],
+  propertiesV2: {
+    "gov.validationDigest": { required: true, sharedPropertyType: sptValidationDigest },
+    "gov.executionMode": { required: true, sharedPropertyType: sptExecutionMode },
+    "gov.egressPermitted": { required: true, sharedPropertyType: sptEgressPermitted },
+    "gov.governanceStatus": { required: true, sharedPropertyType: sptGovernanceStatus },
+  },
+  propertiesV3: {
+    "gov.validationDigest": { required: true, sharedPropertyType: sptValidationDigest },
+    "gov.executionMode": { required: true, sharedPropertyType: sptExecutionMode },
+    "gov.egressPermitted": { required: true, sharedPropertyType: sptEgressPermitted },
+    "gov.governanceStatus": { required: true, sharedPropertyType: sptGovernanceStatus },
+  },
+} as const;
+importOntologyEntity(extDomainGovernedArtifact as unknown as Parameters<typeof importOntologyEntity>[0]);
+
+// Canonical parent ObjectTypes imported for cross-ontology defineLink
+export const extRepositoryAnchor = {
+  __type: OntologyEntityTypeEnum.OBJECT_TYPE,
+  apiName: "gov.RepositoryAnchor",
+  displayName: "Repository Anchor",
+  pluralDisplayName: "Repository Anchors",
+  primaryKeyPropertyApiName: "repoId",
+  titlePropertyApiName: "repoId",
+  properties: [
+    { apiName: "repoId", type: "string", displayName: "Repository ID" },
+    { apiName: "org", type: "string", displayName: "Owned Organization" },
+    { apiName: "verificationState", type: "string", displayName: "Verification State" },
+  ],
+} as const;
+importOntologyEntity(extRepositoryAnchor as unknown as Parameters<typeof importOntologyEntity>[0]);
+
+export const extCanonicalParent = {
+  __type: OntologyEntityTypeEnum.OBJECT_TYPE,
+  apiName: "oac.SekaiShushuDomain",
+  displayName: "Sekai Shushu Domain",
+  pluralDisplayName: "Sekai Shushu Domains",
+  primaryKeyPropertyApiName: "domainId",
+  titlePropertyApiName: "domainId",
+  properties: [
+    { apiName: "domainId", type: "string", displayName: "Canonical Parent ID" },
+    { apiName: "canonicalCode", type: "string", displayName: "Canonical Code" },
+  ],
+} as const;
+importOntologyEntity(extCanonicalParent as unknown as Parameters<typeof importOntologyEntity>[0]);
 
 const interfaceMapping = [
   {
-    implements: domainGovernedArtifact,
+    implements: extDomainGovernedArtifact as unknown as InterfaceType,
     propertyMapping: [
-      { interfaceProperty: "validationDigest", mapsTo: "validationDigest" },
-      { interfaceProperty: "executionMode", mapsTo: "executionMode" },
-      { interfaceProperty: "egressPermitted", mapsTo: "egressPermitted" },
-      { interfaceProperty: "governanceStatus", mapsTo: "governanceStatus" },
+      { interfaceProperty: "gov.validationDigest", mapsTo: "validationDigest" },
+      { interfaceProperty: "gov.executionMode", mapsTo: "executionMode" },
+      { interfaceProperty: "gov.egressPermitted", mapsTo: "egressPermitted" },
+      { interfaceProperty: "gov.governanceStatus", mapsTo: "governanceStatus" },
     ],
   },
 ];
@@ -84,70 +128,25 @@ export const objReactorDesignCandidate = defineObject({
   apiName: "ReactorDesignCandidate",
   displayName: "Reactor Design Candidate",
   pluralDisplayName: "Reactor Design Candidates",
-  description: "A ranked low-temperature water electrolysis candidate evaluated by the deterministic design-comparison actor.",
+  description: "A ranked low-temperature water electrolysis reactor candidate evaluated by the deterministic comparison actor.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
     entityId: str(),
-    candidateId: str(),
+    candidateName: str(),
     electrolyteType: str(),
     operatingTemperatureCelsius: dbl(),
     stackCount: int(),
-    isLowTemperature: bool(),
-    lastEvaluatedAt: ts(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
-    createdAt: ts(),
-    updatedAt: ts(),
-  },
-});
-
-export const objReactorFabricationRecord = defineObject({
-  apiName: "ReactorFabricationRecord",
-  displayName: "Reactor Fabrication Record",
-  pluralDisplayName: "Reactor Fabrication Records",
-  description: "Artifact produced by the reactor_fab method documenting fabrication steps and material provenance for a reactor design.",
-  primaryKeyPropertyApiName: "entityId",
-  titlePropertyApiName: "entityId",
-  implementsInterfaces: interfaceMapping,
-  properties: {
-    entityId: str(),
-    fabricationId: str(),
-    materialSpec: str(),
-    weldSeamCount: int(),
-    fabricationCompletedAt: ts(),
-    isQualityPass: bool(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
-    createdAt: ts(),
-    updatedAt: ts(),
-  },
-});
-
-export const objReactorClosureRecord = defineObject({
-  apiName: "ReactorClosureRecord",
-  displayName: "Reactor Closure Record",
-  pluralDisplayName: "Reactor Closure Records",
-  description: "Artifact produced by the reactor_closure method documenting the sealed state of a fabricated reactor vessel.",
-  primaryKeyPropertyApiName: "entityId",
-  titlePropertyApiName: "entityId",
-  implementsInterfaces: interfaceMapping,
-  properties: {
-    entityId: str(),
-    closureId: str(),
-    sealPressurePa: dbl(),
-    leakTestResult: str(),
-    closedAt: ts(),
-    isSealed: bool(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    rankScore: dbl(),
+    isApproved: bool(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -157,21 +156,25 @@ export const objElectrolysisRunRecord = defineObject({
   apiName: "ElectrolysisRunRecord",
   displayName: "Electrolysis Run Record",
   pluralDisplayName: "Electrolysis Run Records",
-  description: "Artifact produced by the electrolysis method capturing a deterministic simulation run of hydrogen generation.",
+  description: "A record of a simulated electrolysis run initiated against a reactor design candidate.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
     entityId: str(),
     runId: str(),
+    simulatorShaPin: str(),
     hydrogenOutputLitersPerHour: dbl(),
-    powerConsumptionKw: dbl(),
-    runStartedAt: ts(),
-    isSimulationComplete: bool(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    energyConsumptionKw: dbl(),
+    runStatus: str(),
+    startedAt: ts(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -181,21 +184,76 @@ export const objEfficiencyAnalysisReport = defineObject({
   apiName: "EfficiencyAnalysisReport",
   displayName: "Efficiency Analysis Report",
   pluralDisplayName: "Efficiency Analysis Reports",
-  description: "Artifact produced by the analyze method ranking and comparing electrolysis efficiency across design candidates.",
+  description: "A generated report comparing hydrogen production efficiency across reactor candidates.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
     entityId: str(),
-    reportId: str(),
+    reportText: str(),
     overallEfficiencyPercent: dbl(),
-    candidateRanking: str(),
+    candidatesEvaluated: int(),
     generatedAt: ts(),
-    isCanonicalOutput: bool(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
+    createdAt: ts(),
+    updatedAt: ts(),
+  },
+});
+
+export const objReactorFabricationRecord = defineObject({
+  apiName: "ReactorFabricationRecord",
+  displayName: "Reactor Fabrication Record",
+  pluralDisplayName: "Reactor Fabrication Records",
+  description: "A record tracking the fabrication process of a selected reactor design candidate.",
+  primaryKeyPropertyApiName: "entityId",
+  titlePropertyApiName: "entityId",
+  implementsInterfaces: interfaceMapping,
+  properties: {
+    entityId: str(),
+    fabricationBatchId: str(),
+    weldSeamCount: int(),
+    fabricationStatus: str(),
+    qualityCheckPassed: bool(),
+    completedAt: ts(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
+    createdAt: ts(),
+    updatedAt: ts(),
+  },
+});
+
+export const objReactorClosureRecord = defineObject({
+  apiName: "ReactorClosureRecord",
+  displayName: "Reactor Closure Record",
+  pluralDisplayName: "Reactor Closure Records",
+  description: "A sealed closure record for a fabricated reactor, enforcing containment integrity.",
+  primaryKeyPropertyApiName: "entityId",
+  titlePropertyApiName: "entityId",
+  implementsInterfaces: interfaceMapping,
+  properties: {
+    entityId: str(),
+    closureSealId: str(),
+    sealPressurePa: dbl(),
+    isSealed: bool(),
+    closureTimestamp: ts(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -205,28 +263,76 @@ export const objKotobaDatomRecord = defineObject({
   apiName: "KotobaDatomRecord",
   displayName: "Kotoba Datom Record",
   pluralDisplayName: "Kotoba Datom Records",
-  description: "A datom-style record emitted by the kotoba layer for deploy dry-run and knowledge graph ingestion.",
+  description: "A datom-style record emitted by the actor for Kotoba S-form knowledge graph ingestion.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
     entityId: str(),
-    datomId: str(),
-    subjectEid: str(),
-    predicateKeyword: str(),
+    datomAttribute: str(),
+    datomValue: str(),
+    datomTxId: int(),
     emittedAt: ts(),
-    isValid: bool(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
 });
 
-export const linkCandidateHasFabrication = defineLink({
-  apiName: "candidateHasFabrication",
+export const linkCandidateHasRun = defineLink({
+  apiName: "candidateHasRun",
+  one: {
+    object: objReactorDesignCandidate,
+    metadata: {
+      apiName: "runRecords",
+      displayName: "runRecords",
+      pluralDisplayName: "runRecords",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objElectrolysisRunRecord,
+    metadata: {
+      apiName: "designCandidate",
+      displayName: "designCandidate",
+      pluralDisplayName: "designCandidate",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "entityId",
+});
+
+export const linkRunContributesToReport = defineLink({
+  apiName: "runContributesToReport",
+  one: {
+    object: objElectrolysisRunRecord,
+    metadata: {
+      apiName: "contributingReports",
+      displayName: "contributingReports",
+      pluralDisplayName: "contributingReports",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objEfficiencyAnalysisReport,
+    metadata: {
+      apiName: "runRecord",
+      displayName: "runRecord",
+      pluralDisplayName: "runRecord",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "entityId",
+});
+
+export const linkCandidateFabricatedAs = defineLink({
+  apiName: "candidateFabricatedAs",
   one: {
     object: objReactorDesignCandidate,
     metadata: {
@@ -248,8 +354,8 @@ export const linkCandidateHasFabrication = defineLink({
   manyForeignKeyProperty: "entityId",
 });
 
-export const linkFabricationHasClosure = defineLink({
-  apiName: "fabricationHasClosure",
+export const linkFabricationSealedBy = defineLink({
+  apiName: "fabricationSealedBy",
   one: {
     object: objReactorFabricationRecord,
     metadata: {
@@ -271,54 +377,8 @@ export const linkFabricationHasClosure = defineLink({
   manyForeignKeyProperty: "entityId",
 });
 
-export const linkClosureHasElectrolysisRun = defineLink({
-  apiName: "closureHasElectrolysisRun",
-  one: {
-    object: objReactorClosureRecord,
-    metadata: {
-      apiName: "runRecords",
-      displayName: "runRecords",
-      pluralDisplayName: "runRecords",
-      visibility: "NORMAL",
-    },
-  },
-  toMany: {
-    object: objElectrolysisRunRecord,
-    metadata: {
-      apiName: "closureRecord",
-      displayName: "closureRecord",
-      pluralDisplayName: "closureRecord",
-      visibility: "NORMAL",
-    },
-  },
-  manyForeignKeyProperty: "entityId",
-});
-
-export const linkRunContributesToAnalysis = defineLink({
-  apiName: "runContributesToAnalysis",
-  one: {
-    object: objElectrolysisRunRecord,
-    metadata: {
-      apiName: "analysisReports",
-      displayName: "analysisReports",
-      pluralDisplayName: "analysisReports",
-      visibility: "NORMAL",
-    },
-  },
-  toMany: {
-    object: objEfficiencyAnalysisReport,
-    metadata: {
-      apiName: "runRecord",
-      displayName: "runRecord",
-      pluralDisplayName: "runRecord",
-      visibility: "NORMAL",
-    },
-  },
-  manyForeignKeyProperty: "entityId",
-});
-
-export const linkAnalysisEmitsDatoms = defineLink({
-  apiName: "analysisEmitsDatoms",
+export const linkReportEmitsDatom = defineLink({
+  apiName: "reportEmitsDatom",
   one: {
     object: objEfficiencyAnalysisReport,
     metadata: {
@@ -331,64 +391,91 @@ export const linkAnalysisEmitsDatoms = defineLink({
   toMany: {
     object: objKotobaDatomRecord,
     metadata: {
-      apiName: "analysisReport",
-      displayName: "analysisReport",
-      pluralDisplayName: "analysisReport",
+      apiName: "sourceReport",
+      displayName: "sourceReport",
+      pluralDisplayName: "sourceReport",
       visibility: "NORMAL",
     },
   },
   manyForeignKeyProperty: "entityId",
 });
 
-export const actionRankElectrolysisCandidates = defineCreateObjectAction({
-  objectType: objReactorDesignCandidate,
-  apiName: "rank-electrolysis-candidates",
-  displayName: "Rank Electrolysis Candidates",
-  description: "Re-ranks low-temperature water electrolysis candidates based on latest simulation results and updates the lastEvaluatedAt timestamp.",
-  status: "active",
-  parameterConfiguration: {
-    entityId: reqStr(),
-    candidateId: reqStr(),
-    electrolyteType: reqStr(),
-    operatingTemperatureCelsius: reqDbl(),
-    egressPermitted: reqBool(),
-    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
-    validationDigest: reqStr(),
-    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
-    createdAt: reqTs(),
+export const linkToRepositoryAnchor = defineLink({
+  apiName: "hydrogenElectrolysisDesignToRepositoryAnchor",
+  one: {
+    object: extRepositoryAnchor as unknown as ObjectType,
+    metadata: {
+      apiName: "hydrogenElectrolysisDesignGovernedRecords",
+      displayName: "hydrogenElectrolysisDesignGovernedRecords",
+      pluralDisplayName: "hydrogenElectrolysisDesignGovernedRecords",
+      visibility: "NORMAL",
+    },
   },
+  toMany: {
+    object: objReactorDesignCandidate,
+    metadata: {
+      apiName: "repositoryAnchor",
+      displayName: "repositoryAnchor",
+      pluralDisplayName: "repositoryAnchor",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "repositoryAnchorId",
 });
 
-export const actionSealReactorClosure = defineCreateObjectAction({
-  objectType: objReactorClosureRecord,
-  apiName: "seal-reactor-closure",
-  displayName: "Seal Reactor Closure",
-  description: "Marks a fabricated reactor as sealed after leak integrity testing and records the seal pressure.",
-  status: "active",
-  parameterConfiguration: {
-    entityId: reqStr(),
-    closureId: reqStr(),
-    sealPressurePa: reqDbl(),
-    leakTestResult: reqStr(),
-    egressPermitted: reqBool(),
-    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
-    validationDigest: reqStr(),
-    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
-    createdAt: reqTs(),
+export const linkToCanonicalParent = defineLink({
+  apiName: "hydrogenElectrolysisDesignToCanonicalParent",
+  one: {
+    object: extCanonicalParent as unknown as ObjectType,
+    metadata: {
+      apiName: "hydrogenElectrolysisDesignDomainItems",
+      displayName: "hydrogenElectrolysisDesignDomainItems",
+      pluralDisplayName: "hydrogenElectrolysisDesignDomainItems",
+      visibility: "NORMAL",
+    },
   },
+  toMany: {
+    object: objReactorDesignCandidate,
+    metadata: {
+      apiName: "canonicalDomain",
+      displayName: "canonicalDomain",
+      pluralDisplayName: "canonicalDomain",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "canonicalTargetId",
 });
 
 export const actionInitiateElectrolysisRun = defineCreateObjectAction({
   objectType: objElectrolysisRunRecord,
   apiName: "initiate-electrolysis-run",
   displayName: "Initiate Electrolysis Run",
-  description: "Creates a new deterministic simulation run record for a sealed reactor closure and begins tracking hydrogen output.",
+  description: "Initiates a simulated electrolysis run against a reactor design candidate using the SHA-pinned Kami Engine simulator interface.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
     runId: reqStr(),
+    simulatorShaPin: reqStr(),
     hydrogenOutputLitersPerHour: reqDbl(),
-    powerConsumptionKw: reqDbl(),
+    egressPermitted: reqBool(),
+    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
+    validationDigest: reqStr(),
+    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
+    createdAt: reqTs(),
+  },
+});
+
+export const actionRankElectrolysisCandidates = defineCreateObjectAction({
+  objectType: objReactorDesignCandidate,
+  apiName: "rank-electrolysis-candidates",
+  displayName: "Rank Electrolysis Candidates",
+  description: "Ranks low-temperature water electrolysis candidates by computing a composite efficiency score and updating the rankScore property.",
+  status: "active",
+  parameterConfiguration: {
+    entityId: reqStr(),
+    candidateName: reqStr(),
+    electrolyteType: reqStr(),
+    operatingTemperatureCelsius: reqDbl(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
@@ -401,13 +488,32 @@ export const actionGenerateEfficiencyReport = defineCreateObjectAction({
   objectType: objEfficiencyAnalysisReport,
   apiName: "generate-efficiency-report",
   displayName: "Generate Efficiency Report",
-  description: "Aggregates all completed electrolysis runs into a canonical comparison report with ranked candidate output.",
+  description: "Generates a comparison report text and overall efficiency metrics across all evaluated reactor design candidates.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
-    reportId: reqStr(),
+    reportText: reqStr(),
     overallEfficiencyPercent: reqDbl(),
-    candidateRanking: reqStr(),
+    candidatesEvaluated: reqInt(),
+    egressPermitted: reqBool(),
+    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
+    validationDigest: reqStr(),
+    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
+    createdAt: reqTs(),
+  },
+});
+
+export const actionSealReactorClosure = defineCreateObjectAction({
+  objectType: objReactorClosureRecord,
+  apiName: "seal-reactor-closure",
+  displayName: "Seal Reactor Closure",
+  description: "Applies a containment seal to a fabricated reactor, recording seal pressure and marking the closure as sealed.",
+  status: "active",
+  parameterConfiguration: {
+    entityId: reqStr(),
+    closureSealId: reqStr(),
+    sealPressurePa: reqDbl(),
+    isSealed: reqBool(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
@@ -420,13 +526,13 @@ export const actionEmitKotobaDatoms = defineCreateObjectAction({
   objectType: objKotobaDatomRecord,
   apiName: "emit-kotoba-datoms",
   displayName: "Emit Kotoba Datoms",
-  description: "Emits datom-style records from the analysis report for knowledge graph ingestion and deploy dry-run validation.",
+  description: "Emits datom-style records for Kotoba S-form knowledge graph ingestion from efficiency analysis results.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
-    datomId: reqStr(),
-    subjectEid: reqStr(),
-    predicateKeyword: reqStr(),
+    datomAttribute: reqStr(),
+    datomValue: reqStr(),
+    datomTxId: reqInt(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),

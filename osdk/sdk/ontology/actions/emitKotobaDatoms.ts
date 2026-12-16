@@ -11,14 +11,32 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace emitKotobaDatoms {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     createdAt: {
       displayName: 'CreatedAt';
       multiplicity: false;
       nullable: false;
       type: 'timestamp';
     };
-    datomId: {
-      displayName: 'DatomId';
+    datomAttribute: {
+      displayName: 'DatomAttribute';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
+    datomTxId: {
+      displayName: 'DatomTxId';
+      multiplicity: false;
+      nullable: false;
+      type: 'integer';
+    };
+    datomValue: {
+      displayName: 'DatomValue';
       multiplicity: false;
       nullable: false;
       type: 'string';
@@ -53,22 +71,16 @@ export namespace emitKotobaDatoms {
       nullable: false;
       type: 'string';
     };
-    isValid: {
-      displayName: 'IsValid';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
       nullable: true;
-      type: 'boolean';
-    };
-    predicateKeyword: {
-      displayName: 'PredicateKeyword';
-      multiplicity: false;
-      nullable: false;
       type: 'string';
     };
-    subjectEid: {
-      displayName: 'SubjectEid';
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
       multiplicity: false;
-      nullable: false;
+      nullable: true;
       type: 'string';
     };
     updatedAt: {
@@ -86,12 +98,18 @@ export namespace emitKotobaDatoms {
   };
 
   /**
-   * Emits datom-style records from the analysis report for knowledge graph ingestion and deploy dry-run validation.
+   * Emits datom-style records for Kotoba S-form knowledge graph ingestion from efficiency analysis results.
    */
   export interface Params {
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
-    readonly datomId: ActionParam.PrimitiveType<'string'>;
+    readonly datomAttribute: ActionParam.PrimitiveType<'string'>;
+
+    readonly datomTxId: ActionParam.PrimitiveType<'integer'>;
+
+    readonly datomValue: ActionParam.PrimitiveType<'string'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
 
@@ -103,11 +121,9 @@ export namespace emitKotobaDatoms {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly isValid?: ActionParam.PrimitiveType<'boolean'> | null;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly predicateKeyword: ActionParam.PrimitiveType<'string'>;
-
-    readonly subjectEid: ActionParam.PrimitiveType<'string'>;
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -117,7 +133,7 @@ export namespace emitKotobaDatoms {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Emits datom-style records from the analysis report for knowledge graph ingestion and deploy dry-run validation.
+     * Emits datom-style records for Kotoba S-form knowledge graph ingestion from efficiency analysis results.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: emitKotobaDatoms.Params,
@@ -132,29 +148,31 @@ export namespace emitKotobaDatoms {
 }
 
 /**
- * Emits datom-style records from the analysis report for knowledge graph ingestion and deploy dry-run validation.
+ * Emits datom-style records for Kotoba S-form knowledge graph ingestion from efficiency analysis results.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
- * @param {ActionParam.PrimitiveType<"string">} datomId
+ * @param {ActionParam.PrimitiveType<"string">} datomAttribute
+ * @param {ActionParam.PrimitiveType<"integer">} datomTxId
+ * @param {ActionParam.PrimitiveType<"string">} datomValue
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"timestamp">} [emittedAt]
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"boolean">} [isValid]
- * @param {ActionParam.PrimitiveType<"string">} predicateKeyword
- * @param {ActionParam.PrimitiveType<"string">} subjectEid
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface emitKotobaDatoms extends ActionDefinition<emitKotobaDatoms.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'emitKotobaDatoms';
-    description: 'Emits datom-style records from the analysis report for knowledge graph ingestion and deploy dry-run validation.';
+    description: 'Emits datom-style records for Kotoba S-form knowledge graph ingestion from efficiency analysis results.';
     displayName: 'Emit Kotoba Datoms';
     modifiedEntities: {
       KotobaDatomRecord: {

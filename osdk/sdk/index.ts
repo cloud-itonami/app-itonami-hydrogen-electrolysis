@@ -13,7 +13,9 @@ export * as $Interfaces from './ontology/interfaces.js';
 export {
   EfficiencyAnalysisReport,
   ElectrolysisRunRecord,
+  RepositoryAnchor,
   KotobaDatomRecord,
+  SekaiShushuDomain,
   ReactorClosureRecord,
   ReactorDesignCandidate,
   ReactorFabricationRecord,

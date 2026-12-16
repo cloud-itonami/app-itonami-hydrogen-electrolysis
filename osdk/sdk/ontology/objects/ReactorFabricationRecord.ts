@@ -18,15 +18,18 @@ import type {
 
 export namespace ReactorFabricationRecord {
   export type PropertyKeys =
+    | 'canonicalTargetId'
+    | 'completedAt'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
-    | 'fabricationCompletedAt'
-    | 'fabricationId'
+    | 'fabricationBatchId'
+    | 'fabricationStatus'
     | 'governanceStatus'
-    | 'isQualityPass'
-    | 'materialSpec'
+    | 'ontologyVerificationState'
+    | 'qualityCheckPassed'
+    | 'repositoryAnchorId'
     | 'updatedAt'
     | 'validationDigest'
     | 'weldSeamCount';
@@ -37,6 +40,18 @@ export namespace ReactorFabricationRecord {
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CompletedAt'
+     */
+    readonly completedAt: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
@@ -64,15 +79,15 @@ export namespace ReactorFabricationRecord {
     /**
      *   property status: active
      *
-     *   display name: 'FabricationCompletedAt'
+     *   display name: 'FabricationBatchId'
      */
-    readonly fabricationCompletedAt: $PropType['timestamp'] | undefined;
+    readonly fabricationBatchId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'FabricationId'
+     *   display name: 'FabricationStatus'
      */
-    readonly fabricationId: $PropType['string'] | undefined;
+    readonly fabricationStatus: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -82,15 +97,21 @@ export namespace ReactorFabricationRecord {
     /**
      *   property status: active
      *
-     *   display name: 'IsQualityPass'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly isQualityPass: $PropType['boolean'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'MaterialSpec'
+     *   display name: 'QualityCheckPassed'
      */
-    readonly materialSpec: $PropType['string'] | undefined;
+    readonly qualityCheckPassed: $PropType['boolean'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -139,7 +160,7 @@ export interface ReactorFabricationRecord extends $ObjectTypeDefinition {
     strictProps: ReactorFabricationRecord.StrictProps;
     requiredProps: 'entityId';
     apiName: 'ReactorFabricationRecord';
-    description: 'Artifact produced by the reactor_fab method documenting fabrication steps and material provenance for a reactor design.';
+    description: 'A record tracking the fabrication process of a selected reactor design candidate.';
     displayName: 'Reactor Fabrication Record';
     icon: {
       type: 'blueprint';
@@ -148,10 +169,10 @@ export interface ReactorFabricationRecord extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
       closureRecords: $ObjectMetadata.Link<ReactorClosureRecord, true>;
@@ -161,6 +182,18 @@ export interface ReactorFabricationRecord extends $ObjectTypeDefinition {
     primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CompletedAt'
+       */
+      completedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -188,15 +221,15 @@ export interface ReactorFabricationRecord extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'FabricationCompletedAt'
+       *   display name: 'FabricationBatchId'
        */
-      fabricationCompletedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      fabricationBatchId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'FabricationId'
+       *   display name: 'FabricationStatus'
        */
-      fabricationId: $PropertyDef<'string', 'nullable', 'single'>;
+      fabricationStatus: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -206,15 +239,21 @@ export interface ReactorFabricationRecord extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsQualityPass'
+       *   display name: 'OntologyVerificationState'
        */
-      isQualityPass: $PropertyDef<'boolean', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'MaterialSpec'
+       *   display name: 'QualityCheckPassed'
        */
-      materialSpec: $PropertyDef<'string', 'nullable', 'single'>;
+      qualityCheckPassed: $PropertyDef<'boolean', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
